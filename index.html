@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>G0789: Hydra Thermopile</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== GAMEPLAY HUD & VIEWPORT ==================== -->
+    <div id="gameplay-shell" class="hidden">
+      <!-- Top Primary HUD -->
+      <header id="hud-top">
+        <div class="hud-group hud-identity">
+          <span class="game-badge">G0789</span>
+          <div class="level-meta">
+            <span id="hud-level-name" class="level-title">LEVEL 1: THE FIRST FLOW</span>
+            <span id="hud-difficulty" class="difficulty-pill">EASY</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-metrics">
+          <div class="metric-card">
+            <span class="metric-label">SCORE</span>
+            <span id="hud-score" class="metric-value cyan-text">0</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">TIMER</span>
+            <span id="hud-timer" class="metric-value">03:00</span>
+          </div>
+          <div class="metric-card energy-card">
+            <div class="energy-header">
+              <span class="metric-label">GENERATOR RESERVE</span>
+              <span id="hud-reserve-text" class="metric-value cyan-text">0 TE</span>
+            </div>
+            <div class="energy-bar-track">
+              <div id="hud-reserve-bar" class="energy-bar-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">CARRIED</span>
+            <span id="hud-carried" class="metric-value amber-text">+0 TE</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">EMBERS</span>
+            <span id="hud-embers" class="metric-value amber-text">0 / 4</span>
+          </div>
+          <div class="metric-card emp-card" id="hud-emp-card">
+            <span class="metric-label">EMP GRID</span>
+            <span id="hud-emp-status" class="metric-value">DORMANT</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-controls">
+          <button id="btn-hint" class="hud-btn" title="Show Hint (H)">
+            <span class="btn-icon">?</span>
+            <span class="btn-label">Hint</span>
+          </button>
+          <button id="btn-sound" class="hud-btn" title="Toggle Sound (M)">
+            <span class="btn-icon" id="sound-icon">🔊</span>
+          </button>
+          <button id="btn-restart" class="hud-btn" title="Restart Level (R)">
+            <span class="btn-icon">↻</span>
+            <span class="btn-label">Restart</span>
+          </button>
+          <button id="btn-pause" class="hud-btn primary-btn" title="Pause (P / Esc)">
+            <span class="btn-icon">❚❚</span>
+            <span class="btn-label">Pause</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Secondary Subsystem Telemetry Strip -->
+      <div id="hud-subsystems">
+        <div class="subsys-group">
+          <span class="subsys-title">SWITCHES:</span>
+          <div id="hud-switches" class="chip-row"></div>
+        </div>
+        <div class="subsys-group">
+          <span class="subsys-title">DOORS:</span>
+          <div id="hud-doors" class="chip-row"></div>
+        </div>
+        <div class="subsys-group" id="hud-floodgates-wrap">
+          <span class="subsys-title">FLOODGATES:</span>
+          <div id="hud-floodgates" class="chip-row"></div>
+        </div>
+      </div>
+
+      <!-- Main Canvas Stage -->
+      <main id="canvas-stage">
+        <canvas id="gameCanvas" width="1000" height="620"></canvas>
+
+        <!-- Guided Hint / Event Toast -->
+        <div id="hint-banner" class="hint-banner">
+          <span class="hint-tag">FACILITY GUIDE</span>
+          <span id="hint-text">Collect cooling embers in the canals using [SPACE].</span>
+          <button id="btn-close-hint" class="hint-close" aria-label="Dismiss hint">✕</button>
+        </div>
+
+        <!-- EMP Alert Overlay Banner -->
+        <div id="emp-alert-banner" class="emp-alert hidden">
+          <span class="emp-pulse-dot"></span>
+          <span id="emp-alert-text">EMP PULSE INCOMING!</span>
+        </div>
+
+        <!-- Mobile / Touch Controls -->
+        <div id="touch-controls" class="touch-controls">
+          <div id="touch-joystick-base" class="joystick-base">
+            <div id="touch-joystick-knob" class="joystick-knob"></div>
+          </div>
+          <div class="touch-actions">
+            <button id="touch-btn-collect" class="touch-action-btn amber-action">
+              <span>COLLECT</span>
+              <small>EMBER</small>
+            </button>
+            <button id="touch-btn-interact" class="touch-action-btn cyan-action">
+              <span>INTERACT</span>
+              <small>GEN / GATE</small>
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ==================== OVERLAY SCREENS ==================== -->
+    <!-- 1. Main Menu -->
+    <section id="screen-menu" class="screen-overlay active">
+      <canvas id="menuBgCanvas"></canvas>
+      <div class="modal-panel menu-panel">
+        <div class="menu-header">
+          <span class="tag-pill">FACILITY ID // G0789</span>
+          <h1>HYDRA THERMOPILE</h1>
+          <p class="subtitle">Confluent-Canal Thermal Power Simulation</p>
+        </div>
+
+        <p class="story-blurb">
+          Deep within an abandoned hydroelectric delta, the Hydra Thermopile grid lies dark.
+          Harvest cooling embers from the braided aqueducts, feed the thermopile generator,
+          navigate silted floodgates, and outmaneuver periodic EMP surges to bring all auxiliary doors back online.
+        </p>
+
+        <div class="level-select-grid">
+          <button id="btn-play-l1" class="level-card unlocked">
+            <div class="level-card-top">
+              <span class="level-num">LEVEL 01</span>
+              <span class="badge-easy">EASY</span>
+            </div>
+            <h3>THE FIRST FLOW</h3>
+            <p>Learn ember harvesting, thermopile transfer, and auxiliary door activation.</p>
+            <span class="card-cta">DEPLOY ▶</span>
+          </button>
+
+          <button id="btn-play-l2" class="level-card locked" disabled>
+            <div class="level-card-top">
+              <span class="level-num">LEVEL 02</span>
+              <span class="badge-med">MEDIUM</span>
+            </div>
+            <h3>DELTA OVERLOAD</h3>
+            <p>Navigate silted floodgates and manage periodic EMP switch lockouts.</p>
+            <span id="l2-lock-label" class="card-cta locked-cta">🔒 COMPLETE LEVEL 1 TO UNLOCK</span>
+          </button>
+        </div>
+
+        <div class="menu-footer-actions">
+          <button id="btn-open-briefing" class="ui-btn secondary">MISSION BRIEFING &amp; CONTROLS</button>
+          <button id="btn-menu-sound" class="ui-btn ghost">SOUND: ON</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Mission Briefing & Controls -->
+    <section id="screen-briefing" class="screen-overlay">
+      <div class="modal-panel briefing-panel">
+        <div class="panel-header">
+          <span class="tag-pill">OPERATIONAL MANUAL</span>
+          <h2>MISSION BRIEFING &amp; CONTROLS</h2>
+        </div>
+
+        <div class="briefing-grid">
+          <div class="briefing-section">
+            <h4>CORE SIMULATION SYSTEMS</h4>
+            <ul class="legend-list">
+              <li>
+                <span class="swatch amber"></span>
+                <div>
+                  <strong>Cooling Embers:</strong> Thermal cores drifting in the canals. Collect them to store raw thermal energy.
+                </div>
+              </li>
+              <li>
+                <span class="swatch cyan"></span>
+                <div>
+                  <strong>Thermopile Generator:</strong> Central power hub. Walk near it and press <code>E</code> to convert carried embers into usable Generator Reserve.
+                </div>
+              </li>
+              <li>
+                <span class="swatch green"></span>
+                <div>
+                  <strong>Electrical Switches &amp; Auxiliary Doors:</strong> Spend Generator Reserve to activate switches (Click or press <code>E</code>) and open their linked doors.
+                </div>
+              </li>
+              <li>
+                <span class="swatch purple"></span>
+                <div>
+                  <strong>EMP Pulse System (Level 2):</strong> Periodic electromagnetic pulses temporarily lock only the <em>most recently used switch</em>. Wait for auto-recovery while working elsewhere.
+                </div>
+              </li>
+              <li>
+                <span class="swatch silt"></span>
+                <div>
+                  <strong>Silted Floodgates (Level 2):</strong> Blocked canal sluices. Take an alternate braided route around them or spend energy at the gate (<code>E</code>) to clear them.
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="briefing-section">
+            <h4>DESKTOP CONTROLS</h4>
+            <div class="controls-table">
+              <div class="ctrl-row"><kbd>W A S D</kbd> / <kbd>Arrows</kbd><span>Move hydro-rig through canals</span></div>
+              <div class="ctrl-row"><kbd>Space</kbd><span>Collect nearby cooling embers</span></div>
+              <div class="ctrl-row"><kbd>E</kbd><span>Interact (Generator / Switch / Floodgate)</span></div>
+              <div class="ctrl-row"><kbd>Mouse Click</kbd><span>Operate switches directly (or nearby nodes)</span></div>
+              <div class="ctrl-row"><kbd>P</kbd> / <kbd>Esc</kbd><span>Pause / Resume simulation</span></div>
+              <div class="ctrl-row"><kbd>R</kbd><span>Restart current level</span></div>
+            </div>
+
+            <h4 class="mt-sm">MOBILE / TOUCH CONTROLS</h4>
+            <div class="controls-table">
+              <div class="ctrl-row"><kbd>Virtual Stick</kbd><span>Bottom-left pad to navigate</span></div>
+              <div class="ctrl-row"><kbd>COLLECT / INTERACT</kbd><span>Bottom-right action buttons</span></div>
+              <div class="ctrl-row"><kbd>Tap Canvas</kbd><span>Tap switches to activate or nearby nodes</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-briefing-back" class="ui-btn secondary">BACK</button>
+          <button id="btn-briefing-start" class="ui-btn primary">START LEVEL 1 ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Level 1 Completion -->
+    <section id="screen-level-complete" class="screen-overlay">
+      <div class="modal-panel result-panel">
+        <span class="tag-pill success">SECTOR RESTORED</span>
+        <h2>LEVEL 1 COMPLETE</h2>
+        <p class="result-desc">
+          The First Flow is stabilized! Both auxiliary doors are powered and thermal circulation has resumed.
+          Level 2: Delta Overload is now unlocked.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-box"><span>SCORE</span><strong id="l1-stat-score">0</strong></div>
+          <div class="stat-box"><span>TIME LEFT</span><strong id="l1-stat-time">00:00</strong></div>
+          <div class="stat-box"><span>EMBERS</span><strong id="l1-stat-embers">4 / 4</strong></div>
+          <div class="stat-box"><span>RESERVE</span><strong id="l1-stat-reserve">0 TE</strong></div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-l1-menu" class="ui-btn ghost">MAIN MENU</button>
+          <button id="btn-l1-replay" class="ui-btn secondary">REPLAY LEVEL 1</button>
+          <button id="btn-proceed-l2" class="ui-btn primary">PROCEED TO LEVEL 2 ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Final Victory Screen -->
+    <section id="screen-victory" class="screen-overlay">
+      <div class="modal-panel result-panel victory-panel">
+        <span class="tag-pill success">FACILITY FULLY ONLINE</span>
+        <h2>HYDRA THERMOPILE RESTORED!</h2>
+        <p class="result-desc">
+          Outstanding engineering. You navigated the silted delta aqueducts, weathered every EMP surge,
+          and brought all auxiliary power conduits online across the entire facility.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-box"><span>TOTAL SCORE</span><strong id="vic-stat-score">0</strong></div>
+          <div class="stat-box"><span>L2 TIME LEFT</span><strong id="vic-stat-time">00:00</strong></div>
+          <div class="stat-box"><span>L2 EMBERS</span><strong id="vic-stat-embers">6 / 6</strong></div>
+          <div class="stat-box"><span>FINAL RESERVE</span><strong id="vic-stat-reserve">0 TE</strong></div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-vic-menu" class="ui-btn secondary">MAIN MENU</button>
+          <button id="btn-vic-replay" class="ui-btn primary">PLAY AGAIN (LEVEL 1)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Game Over Screen -->
+    <section id="screen-gameover" class="screen-overlay">
+      <div class="modal-panel result-panel gameover-panel">
+        <span class="tag-pill danger">CRITICAL FAILURE</span>
+        <h2>THERMAL GRID COLLAPSE</h2>
+        <p id="gameover-reason" class="result-desc">
+          Countdown timer expired before all auxiliary doors could be powered.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-box"><span>LEVEL</span><strong id="go-stat-level">1</strong></div>
+          <div class="stat-box"><span>SCORE</span><strong id="go-stat-score">0</strong></div>
+          <div class="stat-box"><span>DOORS OPEN</span><strong id="go-stat-doors">0 / 2</strong></div>
+          <div class="stat-box"><span>EMBERS</span><strong id="go-stat-embers">0 / 4</strong></div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-go-menu" class="ui-btn secondary">MAIN MENU</button>
+          <button id="btn-go-retry" class="ui-btn primary">RETRY LEVEL ↻</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Pause Screen -->
+    <section id="screen-pause" class="screen-overlay">
+      <div class="modal-panel pause-panel">
+        <span class="tag-pill">SIMULATION PAUSED</span>
+        <h2>SYSTEM STANDBY</h2>
+        <p class="result-desc">All canal flow and EMP timers are frozen while paused.</p>
+
+        <div class="pause-controls-mini">
+          <div><kbd>WASD / Arrows</kbd> Move</div>
+          <div><kbd>Space</kbd> Collect Ember</div>
+          <div><kbd>E</kbd> Interact</div>
+          <div><kbd>Click</kbd> Toggle Switch</div>
+          <div><kbd>R</kbd> Restart</div>
+          <div><kbd>P / Esc</kbd> Resume</div>
+        </div>
+
+        <div class="modal-actions vertical">
+          <button id="btn-pause-resume" class="ui-btn primary">RESUME SIMULATION ▶</button>
+          <button id="btn-pause-briefing" class="ui-btn secondary">MISSION BRIEFING &amp; CONTROLS</button>
+          <button id="btn-pause-restart" class="ui-btn secondary">RESTART LEVEL</button>
+          <button id="btn-pause-menu" class="ui-btn ghost">RETURN TO MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
