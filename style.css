@@ -132,6 +132,14 @@ body {
   color: var(--amber-bright);
 }
 
+.difficulty-pill.medhard {
+  color: #fb923c;
+}
+
+.difficulty-pill.hard {
+  color: #f87171;
+}
+
 /* Metric Cards */
 .hud-metrics {
   flex: 1;
@@ -527,7 +535,7 @@ body {
 .modal-panel {
   position: relative;
   width: 100%;
-  max-width: 780px;
+  max-width: 840px;
   background: linear-gradient(160deg, rgba(16, 26, 43, 0.97) 0%, rgba(10, 16, 28, 0.98) 100%);
   border: 1px solid var(--border-metal);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75), 0 0 36px rgba(34, 211, 238, 0.12);
@@ -633,11 +641,22 @@ h2 {
   background: #0d1420;
 }
 
+.level-card.completed {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
 .level-card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   margin-bottom: 8px;
+}
+
+.level-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .level-num {
@@ -648,11 +667,15 @@ h2 {
 }
 
 .badge-easy,
-.badge-med {
-  font-size: 0.68rem;
+.badge-med,
+.badge-medhard,
+.badge-hard,
+.badge-done {
+  font-size: 0.66rem;
   font-weight: 800;
-  padding: 2px 8px;
+  padding: 2px 7px;
   border-radius: 4px;
+  letter-spacing: 0.04em;
 }
 
 .badge-easy {
@@ -665,17 +688,47 @@ h2 {
   color: var(--amber-bright);
 }
 
+.badge-medhard {
+  background: rgba(249, 115, 22, 0.2);
+  color: #fb923c;
+}
+
+.badge-hard {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+.badge-done {
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  color: #6ee7b7;
+}
+
 .level-card h3 {
-  font-size: 1.12rem;
+  font-size: 1.08rem;
   margin-bottom: 6px;
 }
 
 .level-card p {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
-  line-height: 1.45;
+  line-height: 1.42;
   flex: 1;
   margin-bottom: 12px;
+}
+
+.level-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.best-score-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--amber-bright);
 }
 
 .card-cta {
@@ -877,6 +930,39 @@ code {
   font-family: var(--font-mono);
   font-size: 1.25rem;
   color: var(--cyan);
+}
+
+.stat-box.full-span {
+  grid-column: 1 / -1;
+}
+
+.level-breakdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.breakdown-cell {
+  background: rgba(13, 21, 34, 0.9);
+  border: 1px solid var(--border-metal);
+  border-radius: 7px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.breakdown-cell span {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.breakdown-cell strong {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: #34d399;
 }
 
 .pause-controls-mini {

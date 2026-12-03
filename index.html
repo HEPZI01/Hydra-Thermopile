@@ -141,24 +141,68 @@
         </p>
 
         <div class="level-select-grid">
-          <button id="btn-play-l1" class="level-card unlocked">
+          <button id="btn-play-l1" class="level-card unlocked" data-level="1">
             <div class="level-card-top">
               <span class="level-num">LEVEL 01</span>
-              <span class="badge-easy">EASY</span>
+              <div class="level-badges">
+                <span id="l1-done-badge" class="badge-done hidden">✓ COMPLETED</span>
+                <span class="badge-easy">EASY</span>
+              </div>
             </div>
             <h3>THE FIRST FLOW</h3>
             <p>Learn ember harvesting, thermopile transfer, and auxiliary door activation.</p>
-            <span class="card-cta">DEPLOY ▶</span>
+            <div class="level-card-foot">
+              <span id="l1-cta" class="card-cta">DEPLOY ▶</span>
+              <span id="l1-best-score" class="best-score-tag"></span>
+            </div>
           </button>
 
-          <button id="btn-play-l2" class="level-card locked" disabled>
+          <button id="btn-play-l2" class="level-card locked" data-level="2" disabled>
             <div class="level-card-top">
               <span class="level-num">LEVEL 02</span>
-              <span class="badge-med">MEDIUM</span>
+              <div class="level-badges">
+                <span id="l2-done-badge" class="badge-done hidden">✓ COMPLETED</span>
+                <span class="badge-med">MEDIUM</span>
+              </div>
             </div>
             <h3>DELTA OVERLOAD</h3>
             <p>Navigate silted floodgates and manage periodic EMP switch lockouts.</p>
-            <span id="l2-lock-label" class="card-cta locked-cta">🔒 COMPLETE LEVEL 1 TO UNLOCK</span>
+            <div class="level-card-foot">
+              <span id="l2-lock-label" class="card-cta locked-cta">🔒 COMPLETE LEVEL 1 TO UNLOCK</span>
+              <span id="l2-best-score" class="best-score-tag"></span>
+            </div>
+          </button>
+
+          <button id="btn-play-l3" class="level-card locked" data-level="3" disabled>
+            <div class="level-card-top">
+              <span class="level-num">LEVEL 03</span>
+              <div class="level-badges">
+                <span id="l3-done-badge" class="badge-done hidden">✓ COMPLETED</span>
+                <span class="badge-medhard">MED-HARD</span>
+              </div>
+            </div>
+            <h3>THERMAL CONVERGENCE</h3>
+            <p>Route energy across 3 canal lanes, 2 floodgates, and 4 auxiliary bulkhead doors.</p>
+            <div class="level-card-foot">
+              <span id="l3-lock-label" class="card-cta locked-cta">🔒 COMPLETE LEVEL 2 TO UNLOCK</span>
+              <span id="l3-best-score" class="best-score-tag"></span>
+            </div>
+          </button>
+
+          <button id="btn-play-l4" class="level-card locked" data-level="4" disabled>
+            <div class="level-card-top">
+              <span class="level-num">LEVEL 04</span>
+              <div class="level-badges">
+                <span id="l4-done-badge" class="badge-done hidden">✓ COMPLETED</span>
+                <span class="badge-hard">HARD</span>
+              </div>
+            </div>
+            <h3>HYDRA CORE</h3>
+            <p>Master the central reactor nexus: 5 doors, 3 floodgates, and final core restoration.</p>
+            <div class="level-card-foot">
+              <span id="l4-lock-label" class="card-cta locked-cta">🔒 COMPLETE LEVEL 3 TO UNLOCK</span>
+              <span id="l4-best-score" class="best-score-tag"></span>
+            </div>
           </button>
         </div>
 
@@ -190,7 +234,7 @@
               <li>
                 <span class="swatch cyan"></span>
                 <div>
-                  <strong>Thermopile Generator:</strong> Central power hub. Walk near it and press <code>E</code> to convert carried embers into usable Generator Reserve.
+                  <strong>Thermopile Generator:</strong> Central power hub. Walk near it and press <code>E</code> to convert carried embers into usable Generator Reserve (and trigger Final Core Restoration in Level 4).
                 </div>
               </li>
               <li>
@@ -202,13 +246,13 @@
               <li>
                 <span class="swatch purple"></span>
                 <div>
-                  <strong>EMP Pulse System (Level 2):</strong> Periodic electromagnetic pulses temporarily lock only the <em>most recently used switch</em>. Wait for auto-recovery while working elsewhere.
+                  <strong>EMP Pulse System (Levels 2–4):</strong> Periodic electromagnetic pulses temporarily lock only the <em>most recently used switch</em>. Wait for auto-recovery while working elsewhere.
                 </div>
               </li>
               <li>
                 <span class="swatch silt"></span>
                 <div>
-                  <strong>Silted Floodgates (Level 2):</strong> Blocked canal sluices. Take an alternate braided route around them or spend energy at the gate (<code>E</code>) to clear them.
+                  <strong>Silted Floodgates (Levels 2–4):</strong> Blocked canal sluices. Take an alternate braided route around them or spend energy at the gate (<code>E</code>) to clear them.
                 </div>
               </li>
             </ul>
@@ -241,50 +285,55 @@
       </div>
     </section>
 
-    <!-- 4. Level 1 Completion -->
+    <!-- 4. Level Completion (Levels 1, 2, 3) -->
     <section id="screen-level-complete" class="screen-overlay">
       <div class="modal-panel result-panel">
         <span class="tag-pill success">SECTOR RESTORED</span>
-        <h2>LEVEL 1 COMPLETE</h2>
-        <p class="result-desc">
+        <h2 id="lc-title">LEVEL 1 COMPLETE</h2>
+        <p id="lc-desc" class="result-desc">
           The First Flow is stabilized! Both auxiliary doors are powered and thermal circulation has resumed.
           Level 2: Delta Overload is now unlocked.
         </p>
 
         <div class="stats-grid">
-          <div class="stat-box"><span>SCORE</span><strong id="l1-stat-score">0</strong></div>
+          <div class="stat-box"><span>LEVEL SCORE</span><strong id="l1-stat-score">0</strong></div>
+          <div class="stat-box"><span>BEST SCORE</span><strong id="lc-stat-best">0</strong></div>
           <div class="stat-box"><span>TIME LEFT</span><strong id="l1-stat-time">00:00</strong></div>
           <div class="stat-box"><span>EMBERS</span><strong id="l1-stat-embers">4 / 4</strong></div>
-          <div class="stat-box"><span>RESERVE</span><strong id="l1-stat-reserve">0 TE</strong></div>
+          <div class="stat-box full-span"><span>GENERATOR RESERVE</span><strong id="l1-stat-reserve">0 TE</strong></div>
         </div>
 
         <div class="modal-actions">
           <button id="btn-l1-menu" class="ui-btn ghost">MAIN MENU</button>
-          <button id="btn-l1-replay" class="ui-btn secondary">REPLAY LEVEL 1</button>
-          <button id="btn-proceed-l2" class="ui-btn primary">PROCEED TO LEVEL 2 ▶</button>
+          <button id="btn-l1-replay" class="ui-btn secondary">REPLAY LEVEL</button>
+          <button id="btn-proceed-l2" class="ui-btn primary">PROCEED TO NEXT LEVEL ▶</button>
         </div>
       </div>
     </section>
 
-    <!-- 6. Final Victory Screen -->
+    <!-- 6. Final Victory Screen (Level 4 Complete) -->
     <section id="screen-victory" class="screen-overlay">
       <div class="modal-panel result-panel victory-panel">
         <span class="tag-pill success">FACILITY FULLY ONLINE</span>
         <h2>HYDRA THERMOPILE RESTORED!</h2>
         <p class="result-desc">
-          Outstanding engineering. You navigated the silted delta aqueducts, weathered every EMP surge,
-          and brought all auxiliary power conduits online across the entire facility.
+          Outstanding engineering! You navigated the braided aqueducts, cleared the silted floodgates,
+          weathered every EMP surge, and completed the final Hydra Core restoration sequence.
         </p>
 
         <div class="stats-grid">
-          <div class="stat-box"><span>TOTAL SCORE</span><strong id="vic-stat-score">0</strong></div>
-          <div class="stat-box"><span>L2 TIME LEFT</span><strong id="vic-stat-time">00:00</strong></div>
-          <div class="stat-box"><span>L2 EMBERS</span><strong id="vic-stat-embers">6 / 6</strong></div>
-          <div class="stat-box"><span>FINAL RESERVE</span><strong id="vic-stat-reserve">0 TE</strong></div>
+          <div class="stat-box"><span>LEVEL 4 SCORE</span><strong id="vic-stat-score">0</strong></div>
+          <div class="stat-box"><span>TOTAL CAMPAIGN</span><strong id="vic-stat-total">0</strong></div>
+          <div class="stat-box"><span>L4 TIME LEFT</span><strong id="vic-stat-time">00:00</strong></div>
+          <div class="stat-box"><span>L4 EMBERS</span><strong id="vic-stat-embers">10 / 10</strong></div>
+          <div class="stat-box full-span"><span>FINAL GENERATOR RESERVE</span><strong id="vic-stat-reserve">0 TE</strong></div>
         </div>
+
+        <div id="vic-level-breakdown" class="level-breakdown"></div>
 
         <div class="modal-actions">
           <button id="btn-vic-menu" class="ui-btn secondary">MAIN MENU</button>
+          <button id="btn-vic-replay-l4" class="ui-btn secondary">REPLAY LEVEL 4</button>
           <button id="btn-vic-replay" class="ui-btn primary">PLAY AGAIN (LEVEL 1)</button>
         </div>
       </div>

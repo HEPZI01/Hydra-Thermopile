@@ -14,6 +14,7 @@
   const PICKUP_RADIUS = 64;
   const INTERACT_RADIUS = 78;
   const STORAGE_KEY_UNLOCK = "hydra_thermopile_l2_unlocked";
+  const STORAGE_KEY_PROGRESS = "hydra_thermopile_progress_v2";
 
   // ==================== DOM REFERENCES ====================
   const canvas = document.getElementById("gameCanvas");
@@ -54,7 +55,11 @@
   // Buttons & Controls
   const btnPlayL1 = document.getElementById("btn-play-l1");
   const btnPlayL2 = document.getElementById("btn-play-l2");
+  const btnPlayL3 = document.getElementById("btn-play-l3");
+  const btnPlayL4 = document.getElementById("btn-play-l4");
   const l2LockLabel = document.getElementById("l2-lock-label");
+  const l3LockLabel = document.getElementById("l3-lock-label");
+  const l4LockLabel = document.getElementById("l4-lock-label");
   const btnOpenBriefing = document.getElementById("btn-open-briefing");
   const btnMenuSound = document.getElementById("btn-menu-sound");
   const btnBriefingBack = document.getElementById("btn-briefing-back");
@@ -69,6 +74,7 @@
   const btnProceedL2 = document.getElementById("btn-proceed-l2");
   const btnL1Replay = document.getElementById("btn-l1-replay");
   const btnL1Menu = document.getElementById("btn-l1-menu");
+  const btnVicReplayL4 = document.getElementById("btn-vic-replay-l4");
   const btnVicReplay = document.getElementById("btn-vic-replay");
   const btnVicMenu = document.getElementById("btn-vic-menu");
   const btnGoRetry = document.getElementById("btn-go-retry");
@@ -312,6 +318,211 @@
         "Activate all three switches (SW-1, SW-2, SW-3) so all three auxiliary doors are online simultaneously to win!",
       ],
     },
+
+    3: {
+      id: 3,
+      name: "LEVEL 3: THERMAL CONVERGENCE",
+      difficulty: "MEDIUM-HARD",
+      timeLimit: 270,
+      empEnabled: true,
+      empInterval: 20,
+      empWarningLead: 5,
+      empLockDuration: 7,
+      maxReserveDisplay: 255,
+      theme: {
+        floorBg: "#091122",
+        gridColor: "rgba(56, 189, 248, 0.065)",
+        canalRim: "#1a3150",
+        canalWater: "#0b376b",
+        wallFill: "#1c2a44",
+        wallStroke: "#3b5882",
+        pattern: "vents",
+      },
+      playerSpawn: { x: 90, y: 310 },
+      generator: { x: 240, y: 310, r: 34, initialEnergy: 15 },
+      coreTarget: { x: 915, y: 530, label: "CONVERGENCE MANIFOLD" },
+      canals: [
+        // 3 main interconnected horizontal canal pathways
+        { points: [{ x: 24, y: 95 }, { x: 425, y: 95 }, { x: 675, y: 95 }, { x: 976, y: 92 }], width: 50 },
+        { points: [{ x: 24, y: 310 }, { x: 675, y: 310 }, { x: 976, y: 238 }], width: 52 },
+        { points: [{ x: 24, y: 525 }, { x: 675, y: 525 }, { x: 976, y: 530 }], width: 50 },
+        // Interconnecting vertical cross-canals
+        { points: [{ x: 110, y: 95 }, { x: 110, y: 525 }], width: 42 },
+        { points: [{ x: 365, y: 95 }, { x: 365, y: 525 }], width: 42 },
+        { points: [{ x: 565, y: 95 }, { x: 565, y: 525 }], width: 44 },
+        { points: [{ x: 680, y: 95 }, { x: 680, y: 525 }], width: 44 },
+        { points: [{ x: 680, y: 384 }, { x: 976, y: 384 }], width: 46 },
+      ],
+      walls: [
+        // Outer perimeter
+        { x: 0, y: 0, w: 1000, h: 24 },
+        { x: 0, y: 596, w: 1000, h: 24 },
+        { x: 0, y: 24, w: 24, h: 572 },
+        { x: 976, y: 24, w: 24, h: 572 },
+        // West Divider Piers
+        { x: 150, y: 155, w: 170, h: 26 },
+        { x: 150, y: 440, w: 170, h: 26 },
+        // Central Bulkhead (Upper open y:56..145, FG-1 y:265..355, Lower open y:475..564)
+        { x: 410, y: 24, w: 30, h: 32 },
+        { x: 410, y: 145, w: 30, h: 120 },
+        { x: 410, y: 355, w: 30, h: 120 },
+        { x: 410, y: 564, w: 30, h: 32 },
+        // Central-North Braided Pier
+        { x: 500, y: 170, w: 140, h: 24 },
+        // Central-South Cross-Divider (FG-2 at x:520..610, Open Bypass at x:640..720)
+        { x: 440, y: 390, w: 80, h: 28 },
+        { x: 610, y: 390, w: 30, h: 28 },
+        // East Sector Bulkhead (Doors A, B, C, D)
+        { x: 720, y: 24, w: 30, h: 26 },
+        { x: 720, y: 134, w: 30, h: 62 },
+        { x: 720, y: 280, w: 30, h: 62 },
+        { x: 720, y: 426, w: 30, h: 62 },
+        { x: 720, y: 572, w: 30, h: 24 },
+        // East Chamber Dividers
+        { x: 750, y: 152, w: 226, h: 22 },
+        { x: 750, y: 298, w: 226, h: 22 },
+        { x: 750, y: 444, w: 226, h: 22 },
+      ],
+      embers: [
+        { id: "E1", x: 110, y: 95, value: 30 },
+        { id: "E2", x: 110, y: 525, value: 30 },
+        { id: "E3", x: 485, y: 95, value: 30 },
+        { id: "E4", x: 485, y: 525, value: 30 },
+        { id: "E5", x: 675, y: 295, value: 30 },
+        { id: "E6", x: 865, y: 92, value: 30 },
+        { id: "E7", x: 865, y: 238, value: 30 },
+        { id: "E8", x: 865, y: 384, value: 30 },
+      ],
+      switches: [
+        { id: "SW-1", x: 355, y: 225, cost: 40, doorId: "DOOR-A", label: "SW-1" },
+        { id: "SW-2", x: 575, y: 110, cost: 45, doorId: "DOOR-B", label: "SW-2" },
+        { id: "SW-3", x: 565, y: 305, cost: 55, doorId: "DOOR-C", label: "SW-3" },
+        { id: "SW-4", x: 565, y: 515, cost: 60, doorId: "DOOR-D", label: "SW-4" },
+      ],
+      doors: [
+        { id: "DOOR-A", x: 720, y: 50, w: 30, h: 84, label: "DOOR-A", orientation: "vertical" },
+        { id: "DOOR-B", x: 720, y: 196, w: 30, h: 84, label: "DOOR-B", orientation: "vertical" },
+        { id: "DOOR-C", x: 720, y: 342, w: 30, h: 84, label: "DOOR-C", orientation: "vertical" },
+        { id: "DOOR-D", x: 720, y: 488, w: 30, h: 84, label: "DOOR-D", orientation: "vertical" },
+      ],
+      floodgates: [
+        { id: "FG-1", x: 410, y: 265, w: 30, h: 90, cost: 20, label: "FG-1", orientation: "vertical" },
+        { id: "FG-2", x: 520, y: 390, w: 90, h: 28, cost: 25, label: "FG-2", orientation: "horizontal" },
+      ],
+      hints: [
+        "5 embers are reachable immediately across the 3 canal lanes (E1–E5). Harvest and deposit them at the Generator [E].",
+        "Use the Upper/Lower canals or East spillway to bypass Silted Floodgates FG-1 and FG-2, or clear them with [E].",
+        "Opening DOOR-A, DOOR-B, and DOOR-C unlocks inner chambers containing E6, E7, and E8 for your final switches!",
+        "EMP pulses strike every 20s and lock ONLY the most recently used switch for 7s before automatically restoring it.",
+      ],
+    },
+
+    4: {
+      id: 4,
+      name: "LEVEL 4: HYDRA CORE",
+      difficulty: "HARD",
+      timeLimit: 320,
+      empEnabled: true,
+      empInterval: 18,
+      empWarningLead: 5,
+      empLockDuration: 7,
+      maxReserveDisplay: 315,
+      finalRestorationRequired: true,
+      theme: {
+        floorBg: "#060d19",
+        gridColor: "rgba(34, 211, 238, 0.07)",
+        canalRim: "#132946",
+        canalWater: "#082d5a",
+        wallFill: "#17253b",
+        wallStroke: "#2e4b73",
+        pattern: "core",
+      },
+      playerSpawn: { x: 90, y: 310 },
+      generator: { x: 500, y: 310, r: 36, initialEnergy: 15 },
+      coreTarget: { x: 500, y: 310, label: "HYDRA CENTRAL CORE" },
+      canals: [
+        // Radial & braided core network converging at Central Generator (500, 310)
+        { points: [{ x: 24, y: 100 }, { x: 976, y: 100 }], width: 48 },
+        { points: [{ x: 24, y: 310 }, { x: 976, y: 310 }], width: 54 },
+        { points: [{ x: 24, y: 520 }, { x: 976, y: 520 }], width: 48 },
+        // Vertical feeder & cross-connect canals
+        { points: [{ x: 237, y: 100 }, { x: 237, y: 520 }], width: 44 },
+        { points: [{ x: 350, y: 100 }, { x: 350, y: 520 }], width: 44 },
+        { points: [{ x: 500, y: 100 }, { x: 500, y: 520 }], width: 46 },
+        { points: [{ x: 650, y: 100 }, { x: 650, y: 520 }], width: 44 },
+      ],
+      walls: [
+        // Outer perimeter
+        { x: 0, y: 0, w: 1000, h: 24 },
+        { x: 0, y: 596, w: 1000, h: 24 },
+        { x: 0, y: 24, w: 24, h: 572 },
+        { x: 976, y: 24, w: 24, h: 572 },
+        // NW Vault (DOOR-A horizontal at x:70..160, y:165..191)
+        { x: 24, y: 165, w: 46, h: 26 },
+        { x: 160, y: 165, w: 34, h: 26 },
+        { x: 170, y: 24, w: 24, h: 141 },
+        // SW Vault (DOOR-B horizontal at x:70..160, y:429..455)
+        { x: 24, y: 429, w: 46, h: 26 },
+        { x: 160, y: 429, w: 34, h: 26 },
+        { x: 170, y: 455, w: 24, h: 141 },
+        // West Bulkhead (NW open y:60..145, FG-1 y:265..355, SW open y:475..560)
+        { x: 280, y: 24, w: 28, h: 36 },
+        { x: 280, y: 145, w: 28, h: 120 },
+        { x: 280, y: 355, w: 28, h: 120 },
+        { x: 280, y: 560, w: 28, h: 36 },
+        // Central-North Pier (FG-2 at x:460..540, Open bypasses at x:308..390 & x:610..692)
+        { x: 390, y: 175, w: 70, h: 26 },
+        { x: 540, y: 175, w: 70, h: 26 },
+        // Central-South Pier (FG-3 at x:460..540, Open bypasses at x:308..390 & x:610..692)
+        { x: 390, y: 419, w: 70, h: 26 },
+        { x: 540, y: 419, w: 70, h: 26 },
+        // East Bulkhead (Doors C, D, E)
+        { x: 692, y: 24, w: 30, h: 36 },
+        { x: 692, y: 145, w: 30, h: 120 },
+        { x: 692, y: 355, w: 30, h: 120 },
+        { x: 692, y: 560, w: 30, h: 36 },
+        // East Chamber Dividers
+        { x: 722, y: 188, w: 254, h: 24 },
+        { x: 722, y: 408, w: 254, h: 24 },
+      ],
+      embers: [
+        { id: "E1", x: 105, y: 90, value: 30 },
+        { id: "E2", x: 105, y: 525, value: 30 },
+        { id: "E3", x: 237, y: 95, value: 30 },
+        { id: "E4", x: 237, y: 520, value: 30 },
+        { id: "E5", x: 350, y: 100, value: 30 },
+        { id: "E6", x: 650, y: 100, value: 30 },
+        { id: "E7", x: 350, y: 520, value: 30 },
+        { id: "E8", x: 650, y: 520, value: 30 },
+        { id: "E9", x: 865, y: 102, value: 30 },
+        { id: "E10", x: 865, y: 515, value: 30 },
+      ],
+      switches: [
+        { id: "SW-1", x: 235, y: 225, cost: 35, doorId: "DOOR-A", label: "SW-1" },
+        { id: "SW-2", x: 235, y: 395, cost: 40, doorId: "DOOR-B", label: "SW-2" },
+        { id: "SW-3", x: 500, y: 95, cost: 50, doorId: "DOOR-C", label: "SW-3" },
+        { id: "SW-4", x: 625, y: 310, cost: 60, doorId: "DOOR-D", label: "SW-4" },
+        { id: "SW-5", x: 500, y: 520, cost: 55, doorId: "DOOR-E", label: "SW-5" },
+      ],
+      doors: [
+        { id: "DOOR-A", x: 70, y: 165, w: 90, h: 26, label: "DOOR-A", orientation: "horizontal" },
+        { id: "DOOR-B", x: 70, y: 429, w: 90, h: 26, label: "DOOR-B", orientation: "horizontal" },
+        { id: "DOOR-C", x: 692, y: 60, w: 30, h: 85, label: "DOOR-C", orientation: "vertical" },
+        { id: "DOOR-D", x: 692, y: 265, w: 30, h: 90, label: "DOOR-D", orientation: "vertical" },
+        { id: "DOOR-E", x: 692, y: 475, w: 30, h: 85, label: "DOOR-E", orientation: "vertical" },
+      ],
+      floodgates: [
+        { id: "FG-1", x: 280, y: 265, w: 28, h: 90, cost: 20, label: "FG-1", orientation: "vertical" },
+        { id: "FG-2", x: 460, y: 175, w: 80, h: 26, cost: 20, label: "FG-2", orientation: "horizontal" },
+        { id: "FG-3", x: 460, y: 419, w: 80, h: 26, cost: 25, label: "FG-3", orientation: "horizontal" },
+      ],
+      hints: [
+        "6 embers (E3–E8) are reachable in the main canals. Collect & deposit them at the Central Generator (500, 310)!",
+        "Every Silted Floodgate (FG-1, FG-2, FG-3) has open alternate routes around it, or can be cleared with [E].",
+        "Opening DOOR-A, DOOR-B, DOOR-C, and DOOR-E reveals vault embers (E1, E2, E9, E10) to power all 5 switches.",
+        "FINAL OBJECTIVE: Once all 5 doors are online simultaneously, return to the Central Generator and press [E] to complete Hydra Core Restoration!",
+      ],
+    },
   };
 
   // ==================== MUTABLE GAME STATE ====================
@@ -319,16 +530,20 @@
     mode: "menu", // menu | briefing | playing | paused | levelComplete | victory | gameover
     previousModeBeforeBriefing: "menu",
     currentLevelId: 1,
-    level2Unlocked: false,
+    progress: {
+      unlockedLevel: 1,
+      completedLevels: [],
+      levelScores: { 1: 0, 2: 0, 3: 0, 4: 0 },
+    },
     score: 0,
-    campaignScoreL1: 0,
-    levelStartScore: 0,
     timeRemaining: 180,
     simTime: 0,
     hintCollapsed: false,
     manualHintIndex: 0,
     completionPending: false,
     completionTimer: 0,
+    finalRestorationReady: false,
+    finalRestored: false,
     screenShake: 0,
 
     // Player
@@ -381,37 +596,100 @@
 
   // ==================== INITIALIZATION & PERSISTENCE ====================
   function loadProgress() {
+    const base = {
+      unlockedLevel: 1,
+      completedLevels: [],
+      levelScores: { 1: 0, 2: 0, 3: 0, 4: 0 },
+    };
     try {
-      state.level2Unlocked = localStorage.getItem(STORAGE_KEY_UNLOCK) === "1";
-    } catch {
-      state.level2Unlocked = false;
-    }
-    updateMenuUnlockUI();
-  }
-
-  function unlockLevel2() {
-    state.level2Unlocked = true;
-    try {
-      localStorage.setItem(STORAGE_KEY_UNLOCK, "1");
+      const raw = localStorage.getItem(STORAGE_KEY_PROGRESS);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          base.unlockedLevel = Math.max(1, Math.min(4, Number(parsed.unlockedLevel) || 1));
+          if (Array.isArray(parsed.completedLevels)) {
+            base.completedLevels = parsed.completedLevels.filter((n) => [1, 2, 3, 4].includes(n));
+          }
+          if (parsed.levelScores && typeof parsed.levelScores === "object") {
+            for (const id of [1, 2, 3, 4]) {
+              base.levelScores[id] = Math.max(0, Number(parsed.levelScores[id]) || 0);
+            }
+          }
+        }
+      } else if (localStorage.getItem(STORAGE_KEY_UNLOCK) === "1") {
+        // Migrate legacy v1 unlock flag
+        base.unlockedLevel = 2;
+        base.completedLevels = [1];
+      }
     } catch {
       // Ignore storage failures in restricted contexts
     }
+    state.progress = base;
+    updateMenuUnlockUI();
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(state.progress));
+      if (state.progress.unlockedLevel >= 2) {
+        localStorage.setItem(STORAGE_KEY_UNLOCK, "1");
+      }
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
+  }
+
+  function recordLevelCompletion(levelId, score) {
+    if (!state.progress.completedLevels.includes(levelId)) {
+      state.progress.completedLevels.push(levelId);
+    }
+    if (score > (state.progress.levelScores[levelId] || 0)) {
+      state.progress.levelScores[levelId] = score;
+    }
+    if (levelId < 4 && state.progress.unlockedLevel < levelId + 1) {
+      state.progress.unlockedLevel = levelId + 1;
+    }
+    saveProgress();
     updateMenuUnlockUI();
   }
 
   function updateMenuUnlockUI() {
-    if (state.level2Unlocked) {
-      btnPlayL2.classList.remove("locked");
-      btnPlayL2.classList.add("unlocked");
-      btnPlayL2.disabled = false;
-      l2LockLabel.textContent = "DEPLOY ▶";
-      l2LockLabel.classList.remove("locked-cta");
-    } else {
-      btnPlayL2.classList.add("locked");
-      btnPlayL2.classList.remove("unlocked");
-      btnPlayL2.disabled = true;
-      l2LockLabel.textContent = "🔒 COMPLETE LEVEL 1 TO UNLOCK";
-      l2LockLabel.classList.add("locked-cta");
+    const cards = [
+      { id: 1, btn: btnPlayL1, lockLabel: null, ctaEl: document.getElementById("l1-cta") },
+      { id: 2, btn: btnPlayL2, lockLabel: l2LockLabel, ctaEl: l2LockLabel },
+      { id: 3, btn: btnPlayL3, lockLabel: l3LockLabel, ctaEl: l3LockLabel },
+      { id: 4, btn: btnPlayL4, lockLabel: l4LockLabel, ctaEl: l4LockLabel },
+    ];
+
+    for (const item of cards) {
+      const unlocked = state.progress.unlockedLevel >= item.id;
+      const completed = state.progress.completedLevels.includes(item.id);
+      const best = state.progress.levelScores[item.id] || 0;
+      const doneBadge = document.getElementById(`l${item.id}-done-badge`);
+      const bestTag = document.getElementById(`l${item.id}-best-score`);
+
+      if (doneBadge) {
+        doneBadge.classList.toggle("hidden", !completed);
+      }
+      if (bestTag) {
+        bestTag.textContent = best > 0 ? `BEST: ${best}` : "";
+      }
+
+      item.btn.classList.toggle("completed", completed);
+
+      if (unlocked) {
+        item.btn.classList.remove("locked");
+        item.btn.classList.add("unlocked");
+        item.btn.disabled = false;
+        item.ctaEl.textContent = completed ? "REPLAY ▶" : "DEPLOY ▶";
+        item.ctaEl.classList.remove("locked-cta");
+      } else {
+        item.btn.classList.add("locked");
+        item.btn.classList.remove("unlocked");
+        item.btn.disabled = true;
+        item.ctaEl.textContent = `🔒 COMPLETE LEVEL ${item.id - 1} TO UNLOCK`;
+        item.ctaEl.classList.add("locked-cta");
+      }
     }
   }
 
@@ -433,22 +711,18 @@
   }
 
   // ==================== LEVEL LOADING ====================
-  function startLevel(levelId, preserveCampaignScore = false) {
+  function startLevel(levelId) {
     const cfg = LEVEL_CONFIGS[levelId];
     if (!cfg) return;
 
     state.currentLevelId = levelId;
-    if (!preserveCampaignScore) {
-      state.levelStartScore = 0;
-      state.score = 0;
-    } else {
-      state.levelStartScore = state.campaignScoreL1;
-      state.score = state.campaignScoreL1;
-    }
+    state.score = 0;
     state.timeRemaining = cfg.timeLimit;
     state.simTime = 0;
     state.completionPending = false;
     state.completionTimer = 0;
+    state.finalRestorationReady = false;
+    state.finalRestored = false;
     state.screenShake = 0;
     state.manualHintIndex = 0;
     state.hintCollapsed = false;
@@ -698,25 +972,74 @@
       return false;
     }
 
-    if (p.carriedThermal <= 0) {
-      addFloatingText(g.x, g.y - 45, "NO CARRIED EMBERS", "#94a3b8");
-      AudioFX.error();
+    // If carried embers exist, always deposit them first
+    if (p.carriedThermal > 0) {
+      const amount = p.carriedThermal;
+      g.energy += amount;
+      g.pulse = 1;
+      p.carriedThermal = 0;
+      state.score += amount * 3;
+
+      spawnEnergyArc(p.x, p.y, g.x, g.y, "#22d3ee");
+      spawnParticles(g.x, g.y, "#22d3ee", 22, 150, 0.75);
+      addFloatingText(g.x, g.y - 46, `+${amount} TE STORED`, "#22d3ee");
+      AudioFX.transfer();
+      updateGuidedHint();
+      syncHUD();
+      if (state.finalRestorationReady) {
+        triggerFinalCoreRestoration();
+      }
       return true;
     }
 
-    const amount = p.carriedThermal;
-    g.energy += amount;
-    g.pulse = 1;
-    p.carriedThermal = 0;
-    state.score += amount * 3;
+    // Level 4 Final Generator Restoration Sequence
+    if (LEVEL_CONFIGS[state.currentLevelId].finalRestorationRequired) {
+      const allDoorsOpen = state.doors.every((d) => d.open);
+      const allSwitchesOnline = state.switches.every((s) => s.on && !s.empLocked);
+      if (allDoorsOpen && allSwitchesOnline) {
+        triggerFinalCoreRestoration();
+        return true;
+      }
+      if (state.doors.every((d) => d.open || state.emp.lockedSwitchId)) {
+        addFloatingText(g.x, g.y - 46, "RESTORE ALL 5 DOORS FIRST", "#fbbf24");
+        AudioFX.error();
+        return true;
+      }
+    }
 
-    spawnEnergyArc(p.x, p.y, g.x, g.y, "#22d3ee");
-    spawnParticles(g.x, g.y, "#22d3ee", 22, 150, 0.75);
-    addFloatingText(g.x, g.y - 46, `+${amount} TE STORED`, "#22d3ee");
-    AudioFX.transfer();
-    updateGuidedHint();
-    syncHUD();
+    addFloatingText(g.x, g.y - 45, "NO CARRIED EMBERS", "#94a3b8");
+    AudioFX.error();
     return true;
+  }
+
+  function triggerFinalCoreRestoration() {
+    if (state.completionPending || state.finalRestored) return;
+    const allDoorsOpen = state.doors.every((d) => d.open);
+    const allSwitchesOnline = state.switches.every((s) => s.on && !s.empLocked);
+    if (!allDoorsOpen || !allSwitchesOnline) {
+      addFloatingText(state.generator.x, state.generator.y - 48, "WAIT FOR EMP RECOVERY!", "#c084fc");
+      AudioFX.error();
+      return;
+    }
+
+    state.finalRestored = true;
+    state.completionPending = true;
+    state.completionTimer = 1.4;
+    const restorationBonus = 500;
+    const timeBonus = Math.round(state.timeRemaining * 5);
+    state.score += restorationBonus + timeBonus;
+    state.generator.pulse = 1.5;
+
+    spawnParticles(state.generator.x, state.generator.y, "#22d3ee", 40, 210, 1.1);
+    spawnParticles(state.generator.x, state.generator.y, "#fbbf24", 26, 170, 0.95);
+    addFloatingText(
+      state.generator.x,
+      state.generator.y - 52,
+      `HYDRA CORE RESTORED! +${restorationBonus + timeBonus}`,
+      "#34d399"
+    );
+    AudioFX.win();
+    syncHUD();
   }
 
   function operateSwitch(sw) {
@@ -809,9 +1132,9 @@
 
     const genDist = Math.hypot(p.x - g.x, p.y - g.y) - g.r * 0.4;
     if (genDist <= INTERACT_RADIUS) {
-      // Prioritize generator when carrying embers, otherwise keep lower priority than active switches/gates
+      const genReady = p.carriedThermal > 0 || state.finalRestorationReady;
       candidates.push({
-        dist: p.carriedThermal > 0 ? Math.max(0, genDist) : genDist + 50,
+        dist: genReady ? Math.max(0, genDist) : genDist + 50,
         action: () => transferToGenerator(),
       });
     }
@@ -980,9 +1303,28 @@
   // ==================== WIN / LOSS & GUIDED HINTS ====================
   function checkWinCondition() {
     if (state.completionPending || state.mode !== "playing") return;
+    const cfg = LEVEL_CONFIGS[state.currentLevelId];
     const allDoorsOpen = state.doors.every((d) => d.open);
     const allSwitchesOnline = state.switches.every((s) => s.on && !s.empLocked);
+
     if (allDoorsOpen && allSwitchesOnline) {
+      if (cfg.finalRestorationRequired && !state.finalRestored) {
+        if (!state.finalRestorationReady) {
+          state.finalRestorationReady = true;
+          state.generator.pulse = 1.2;
+          spawnParticles(state.generator.x, state.generator.y, "#fbbf24", 24, 150, 0.85);
+          addFloatingText(
+            state.generator.x,
+            state.generator.y - 52,
+            "ALL DOORS ONLINE! RESTORE CORE [E]",
+            "#fbbf24"
+          );
+          AudioFX.empRestore();
+          updateGuidedHint();
+        }
+        return;
+      }
+
       state.completionPending = true;
       state.completionTimer = 1.25;
       const timeBonus = Math.round(state.timeRemaining * 5);
@@ -991,27 +1333,54 @@
       addFloatingText(state.coreTarget.x, state.coreTarget.y - 36, `GRID ONLINE! +${timeBonus} TIME BONUS`, "#34d399");
       AudioFX.win();
       syncHUD();
+    } else if (cfg.finalRestorationRequired) {
+      state.finalRestorationReady = false;
     }
   }
 
   function finishLevelWin() {
+    const levelId = state.currentLevelId;
     const collectedCount = state.embers.filter((e) => e.collected).length;
     const totalEmbers = state.embers.length;
     const formattedTime = formatTime(state.timeRemaining);
 
-    if (state.currentLevelId === 1) {
-      state.campaignScoreL1 = state.score;
-      unlockLevel2();
+    recordLevelCompletion(levelId, state.score);
+
+    if (levelId < 4) {
+      const nextCfg = LEVEL_CONFIGS[levelId + 1];
+      const completionNotes = {
+        1: `The First Flow is stabilized! Both auxiliary doors are powered. Level 2: Delta Overload is now unlocked.`,
+        2: `Delta Overload stabilized! All three conduits are online. Level 3: Thermal Convergence is now unlocked.`,
+        3: `Thermal Convergence restored! All four sectors are linked. Final Sector — Level 4: Hydra Core is now unlocked!`,
+      };
+
+      document.getElementById("lc-title").textContent = `LEVEL ${levelId} COMPLETE`;
+      document.getElementById("lc-desc").textContent = completionNotes[levelId] || "";
       document.getElementById("l1-stat-score").textContent = state.score;
+      document.getElementById("lc-stat-best").textContent = state.progress.levelScores[levelId];
       document.getElementById("l1-stat-time").textContent = formattedTime;
       document.getElementById("l1-stat-embers").textContent = `${collectedCount} / ${totalEmbers}`;
       document.getElementById("l1-stat-reserve").textContent = `${state.generator.energy} TE`;
+      btnL1Replay.textContent = `REPLAY LEVEL ${levelId}`;
+      btnProceedL2.textContent = `PROCEED TO LEVEL ${levelId + 1}: ${nextCfg.name.split(": ")[1]} ▶`;
       showScreen("levelComplete");
     } else {
+      const totalBest = [1, 2, 3, 4].reduce((sum, id) => sum + (state.progress.levelScores[id] || 0), 0);
       document.getElementById("vic-stat-score").textContent = state.score;
+      document.getElementById("vic-stat-total").textContent = totalBest;
       document.getElementById("vic-stat-time").textContent = formattedTime;
       document.getElementById("vic-stat-embers").textContent = `${collectedCount} / ${totalEmbers}`;
       document.getElementById("vic-stat-reserve").textContent = `${state.generator.energy} TE`;
+
+      const breakdownEl = document.getElementById("vic-level-breakdown");
+      if (breakdownEl) {
+        breakdownEl.innerHTML = [1, 2, 3, 4]
+          .map(
+            (id) =>
+              `<div class="breakdown-cell"><span>LEVEL ${id}</span><strong>${state.progress.levelScores[id] || 0}</strong></div>`
+          )
+          .join("");
+      }
       showScreen("victory");
     }
   }
@@ -1045,6 +1414,11 @@
       } else {
         hintText.textContent = "All auxiliary doors powered! Stabilizing discharge core...";
       }
+    } else if (cfg.finalRestorationRequired && state.finalRestorationReady) {
+      state.hintCollapsed = false;
+      hintBanner.classList.remove("collapsed");
+      hintText.textContent =
+        "FINAL OBJECTIVE: All 5 auxiliary doors are online! Approach the Central Generator (500, 310) and press [E] to complete Hydra Core Restoration!";
     } else {
       hintText.textContent = cfg.hints[state.manualHintIndex % cfg.hints.length];
     }
@@ -1186,7 +1560,8 @@
     const cfg = LEVEL_CONFIGS[state.currentLevelId];
     hudLevelName.textContent = cfg.name;
     hudDifficulty.textContent = cfg.difficulty;
-    hudDifficulty.className = "difficulty-pill" + (cfg.id === 2 ? " med" : "");
+    const diffClass = cfg.id === 2 ? " med" : cfg.id === 3 ? " medhard" : cfg.id === 4 ? " hard" : "";
+    hudDifficulty.className = "difficulty-pill" + diffClass;
 
     hudScore.textContent = state.score;
     hudTimer.textContent = formatTime(state.timeRemaining);
@@ -1253,6 +1628,7 @@
 
   // ==================== CANVAS RENDERING ====================
   function renderWorld() {
+    const theme = LEVEL_CONFIGS[state.currentLevelId].theme || {};
     ctx.save();
     if (state.screenShake > 0) {
       const mag = state.screenShake * 16;
@@ -1260,10 +1636,10 @@
     }
 
     // 1. Industrial Facility Floor & Metallic Grid
-    ctx.fillStyle = "#0b1320";
+    ctx.fillStyle = theme.floorBg || "#0b1320";
     ctx.fillRect(0, 0, WORLD_W, WORLD_H);
 
-    ctx.strokeStyle = "rgba(56, 189, 248, 0.055)";
+    ctx.strokeStyle = theme.gridColor || "rgba(56, 189, 248, 0.055)";
     ctx.lineWidth = 1;
     for (let x = 24; x < WORLD_W - 24; x += 40) {
       ctx.beginPath();
@@ -1276,6 +1652,27 @@
       ctx.moveTo(24, y);
       ctx.lineTo(WORLD_W - 24, y);
       ctx.stroke();
+    }
+
+    // Level-specific subtle industrial floor markings
+    if (theme.pattern === "vents") {
+      ctx.strokeStyle = "rgba(245, 158, 11, 0.08)";
+      ctx.lineWidth = 2;
+      for (const vx of [240, 570, 860]) {
+        ctx.beginPath();
+        ctx.arc(vx, 310, 88, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    } else if (theme.pattern === "core") {
+      for (const r of [90, 165, 250]) {
+        ctx.strokeStyle = state.finalRestorationReady
+          ? "rgba(251, 191, 36, 0.16)"
+          : "rgba(34, 211, 238, 0.09)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(500, 310, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
     }
 
     // 2. Animated Braided Water Canals
@@ -1315,19 +1712,20 @@
   }
 
   function renderCanals() {
+    const theme = LEVEL_CONFIGS[state.currentLevelId].theme || {};
     for (const canal of state.canals) {
       ctx.save();
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
       // Canal metallic trench rim
-      ctx.strokeStyle = "#162a45";
+      ctx.strokeStyle = theme.canalRim || "#162a45";
       ctx.lineWidth = canal.width + 10;
       tracePolyline(canal.points);
       ctx.stroke();
 
       // Deep blue canal water
-      ctx.strokeStyle = "#0a335c";
+      ctx.strokeStyle = theme.canalWater || "#0a335c";
       ctx.lineWidth = canal.width;
       tracePolyline(canal.points);
       ctx.stroke();
@@ -1423,11 +1821,12 @@
   }
 
   function renderWalls() {
+    const theme = LEVEL_CONFIGS[state.currentLevelId].theme || {};
     for (const w of state.walls) {
       ctx.save();
-      ctx.fillStyle = "#1a283d";
+      ctx.fillStyle = theme.wallFill || "#1a283d";
       ctx.fillRect(w.x, w.y, w.w, w.h);
-      ctx.strokeStyle = "#334e70";
+      ctx.strokeStyle = theme.wallStroke || "#334e70";
       ctx.lineWidth = 2;
       ctx.strokeRect(w.x + 1, w.y + 1, w.w - 2, w.h - 2);
 
@@ -1442,24 +1841,40 @@
     for (const d of state.doors) {
       ctx.save();
       const slide = d.openProgress;
-      const halfH = d.h / 2;
+      const isHorizontal = d.orientation === "horizontal";
 
       // Door frame glow
       ctx.strokeStyle = d.open ? "rgba(52, 211, 153, 0.7)" : "rgba(239, 68, 68, 0.5)";
       ctx.lineWidth = 2;
       ctx.strokeRect(d.x, d.y, d.w, d.h);
 
-      // Sliding upper & lower blast leaves
-      const leafH = halfH * (1 - slide * 0.92);
-      if (leafH > 2) {
-        ctx.fillStyle = d.open ? "#065f46" : "#334155";
-        ctx.fillRect(d.x + 2, d.y + 1, d.w - 4, leafH);
-        ctx.fillRect(d.x + 2, d.y + d.h - leafH - 1, d.w - 4, leafH);
+      if (isHorizontal) {
+        // Sliding left & right blast leaves for horizontal doors
+        const halfW = d.w / 2;
+        const leafW = halfW * (1 - slide * 0.92);
+        if (leafW > 2) {
+          ctx.fillStyle = d.open ? "#065f46" : "#334155";
+          ctx.fillRect(d.x + 1, d.y + 2, leafW, d.h - 4);
+          ctx.fillRect(d.x + d.w - leafW - 1, d.y + 2, leafW, d.h - 4);
 
-        // Hazard stripe accent
-        ctx.fillStyle = d.open ? "#34d399" : "#f59e0b";
-        ctx.fillRect(d.x + 5, d.y + leafH - 4, d.w - 10, 3);
-        ctx.fillRect(d.x + 5, d.y + d.h - leafH + 1, d.w - 10, 3);
+          ctx.fillStyle = d.open ? "#34d399" : "#f59e0b";
+          ctx.fillRect(d.x + leafW - 3, d.y + 5, 3, d.h - 10);
+          ctx.fillRect(d.x + d.w - leafW, d.y + 5, 3, d.h - 10);
+        }
+      } else {
+        // Sliding upper & lower blast leaves for vertical doors
+        const halfH = d.h / 2;
+        const leafH = halfH * (1 - slide * 0.92);
+        if (leafH > 2) {
+          ctx.fillStyle = d.open ? "#065f46" : "#334155";
+          ctx.fillRect(d.x + 2, d.y + 1, d.w - 4, leafH);
+          ctx.fillRect(d.x + 2, d.y + d.h - leafH - 1, d.w - 4, leafH);
+
+          // Hazard stripe accent
+          ctx.fillStyle = d.open ? "#34d399" : "#f59e0b";
+          ctx.fillRect(d.x + 5, d.y + leafH - 4, d.w - 10, 3);
+          ctx.fillRect(d.x + 5, d.y + d.h - leafH + 1, d.w - 10, 3);
+        }
       }
 
       // Label badge
@@ -1574,7 +1989,16 @@
     ctx.textAlign = "center";
     ctx.fillText(`THERMOPILE: ${g.energy} TE`, g.x, g.y - g.r - 12);
 
-    if (near && p.carriedThermal > 0) {
+    if (state.finalRestorationReady) {
+      ctx.strokeStyle = `rgba(251, 191, 36, ${0.55 + 0.4 * Math.sin(state.simTime * 8)})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(g.x, g.y, g.r + 12, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = "#fde68a";
+      ctx.fillText(near ? "[E] RESTORE HYDRA CORE!" : "ALL DOORS ONLINE — RESTORE CORE [E]", g.x, g.y + g.r + 17);
+    } else if (near && p.carriedThermal > 0) {
       ctx.fillStyle = "#fbbf24";
       ctx.fillText(`[E] TRANSFER +${p.carriedThermal} TE`, g.x, g.y + g.r + 16);
     } else if (near) {
@@ -1869,7 +2293,7 @@
         showScreen("paused");
       } else if (e.code === "KeyR") {
         e.preventDefault();
-        startLevel(state.currentLevelId, state.levelStartScore > 0);
+        startLevel(state.currentLevelId);
       } else if (e.code === "KeyH") {
         e.preventDefault();
         cycleManualHint();
@@ -1971,9 +2395,15 @@
   });
 
   // UI Button Bindings
-  btnPlayL1.addEventListener("click", () => startLevel(1, false));
+  btnPlayL1.addEventListener("click", () => startLevel(1));
   btnPlayL2.addEventListener("click", () => {
-    if (state.level2Unlocked) startLevel(2, false);
+    if (state.progress.unlockedLevel >= 2) startLevel(2);
+  });
+  btnPlayL3.addEventListener("click", () => {
+    if (state.progress.unlockedLevel >= 3) startLevel(3);
+  });
+  btnPlayL4.addEventListener("click", () => {
+    if (state.progress.unlockedLevel >= 4) startLevel(4);
   });
 
   btnOpenBriefing.addEventListener("click", () => {
@@ -1996,7 +2426,7 @@
     if (state.previousModeBeforeBriefing === "paused") {
       showScreen("playing");
     } else {
-      startLevel(1, false);
+      startLevel(1);
     }
   });
 
@@ -2022,21 +2452,22 @@
     hintBanner.classList.add("collapsed");
   });
 
-  btnRestart.addEventListener("click", () => startLevel(state.currentLevelId, state.levelStartScore > 0));
+  btnRestart.addEventListener("click", () => startLevel(state.currentLevelId));
   btnPause.addEventListener("click", () => showScreen("paused"));
 
-  btnProceedL2.addEventListener("click", () => startLevel(2, true));
-  btnL1Replay.addEventListener("click", () => startLevel(1, false));
+  btnProceedL2.addEventListener("click", () => startLevel(Math.min(4, state.currentLevelId + 1)));
+  btnL1Replay.addEventListener("click", () => startLevel(state.currentLevelId));
   btnL1Menu.addEventListener("click", () => showScreen("menu"));
 
-  btnVicReplay.addEventListener("click", () => startLevel(1, false));
+  btnVicReplayL4.addEventListener("click", () => startLevel(4));
+  btnVicReplay.addEventListener("click", () => startLevel(1));
   btnVicMenu.addEventListener("click", () => showScreen("menu"));
 
-  btnGoRetry.addEventListener("click", () => startLevel(state.currentLevelId, state.levelStartScore > 0));
+  btnGoRetry.addEventListener("click", () => startLevel(state.currentLevelId));
   btnGoMenu.addEventListener("click", () => showScreen("menu"));
 
   btnPauseResume.addEventListener("click", () => showScreen("playing"));
-  btnPauseRestart.addEventListener("click", () => startLevel(state.currentLevelId, state.levelStartScore > 0));
+  btnPauseRestart.addEventListener("click", () => startLevel(state.currentLevelId));
   btnPauseMenu.addEventListener("click", () => showScreen("menu"));
 
   window.addEventListener("resize", () => {
